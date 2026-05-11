@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINE AD Motion Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Motion Selector -->
+    <div class="motion-selector">
+        <h3>Expand Motion</h3>
+        <div class="motion-buttons">
+            <button class="motion-btn active" data-motion="1">1. Scale</button>
+            <button class="motion-btn" data-motion="2">2. Circle</button>
+            <button class="motion-btn" data-motion="3">3. Slide</button>
+            <button class="motion-btn" data-motion="4">4. Fade</button>
+            <button class="motion-btn" data-motion="5">5. Rect</button>
+            <button class="motion-btn" data-motion="6">6. Bounce</button>
+        </div>
+        <p class="motion-description" id="motionDescription">Scale from Activity AD</p>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e0e0e0;">
+
+        <h3>Attention Motion</h3>
+        <div class="attention-buttons">
+            <button class="attention-btn active" data-attention="pulse">Pulse</button>
+            <button class="attention-btn" data-attention="shake">Shake</button>
+            <button class="attention-btn" data-attention="bounce">Bounce</button>
+            <button class="attention-btn" data-attention="wiggle">Wiggle</button>
+            <button class="attention-btn" data-attention="flash">Flash</button>
+            <button class="attention-btn" data-attention="tilt">Tilt</button>
+            <button class="attention-btn" data-attention="jello">Jello</button>
+            <button class="attention-btn" data-attention="heartbeat">Heartbeat</button>
+        </div>
+        <p class="attention-description">2초 후 나타나는 효과</p>
+    </div>
+
+    <div class="prototype-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <img src="https://www.figma.com/api/mcp/asset/27e4d96b-6f66-494b-b92c-6b265aceb9f5" alt="Status Bar">
+        </div>
+
+        <!-- Top Navigation -->
+        <div class="top-navigation">
+            <img src="https://www.figma.com/api/mcp/asset/ac6f767d-821f-4b8e-9928-87cf7cd422b6" alt="Top Navigation">
+        </div>
+
+        <!-- Scrollable Content -->
+        <div class="scrollable-content">
+            <!-- Recently Used + Activity AD + Services -->
+            <div class="horizontal-scroll-section">
+                <div class="recently-used">
+                    <img src="https://www.figma.com/api/mcp/asset/ba9d6a70-4965-4c30-b391-e728d826adcd" alt="Recently used">
+                </div>
+                <div class="activity-ad" id="activityAd">
+                    <div class="activity-ad-container" id="activityAdContainer">
+                        <img src="https://www.figma.com/api/mcp/asset/56097bef-815d-4b31-a8a9-0574d71fd0fd" alt="Activity AD" class="activity-ad-image">
+
+                        <!-- AD Label (always visible) -->
+                        <div class="ad-label-white" id="adLabelWhite">
+                            <img src="https://www.figma.com/api/mcp/asset/641906a0-3887-49d3-9354-0986ad7f8a5b" alt="AD Badge" class="ad-badge">
+                            <span>AD</span>
+                        </div>
+
+                        <!-- Gradient Overlay (appears after 2 seconds) -->
+                        <div class="ad-gradient-overlay" id="gradientOverlay"></div>
+
+                        <!-- Ad Text -->
+                        <p class="ad-text" id="adText">N°1 DE CHANEL 3-in-1.</p>
+
+                        <!-- AD Label Dark (appears with gradient) -->
+                        <div class="ad-label-dark" id="adLabelDark">
+                            <img src="https://www.figma.com/api/mcp/asset/13b8c72d-22c0-4e09-b67d-25d534d89204" alt="AD Badge" class="ad-badge">
+                            <span>AD</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="services">
+                    <img src="https://www.figma.com/api/mcp/asset/d2ea5ac7-cf4c-4b83-b2af-7dc276a41138" alt="Services">
+                </div>
+            </div>
+
+            <!-- Friends List -->
+            <div class="friends-list">
+                <img src="https://www.figma.com/api/mcp/asset/0a1c4d02-fb69-48c3-aafa-e891745a5ca4" alt="Friends list">
+            </div>
+
+            <!-- Big Visual Unit -->
+            <div class="content-item">
+                <img src="https://www.figma.com/api/mcp/asset/bb091d58-49a5-4814-a3fe-f197517ecd55" alt="Big Visual Unit">
+            </div>
+
+            <!-- AD Card -->
+            <div class="ad-card">
+                <div class="ad-card-inner">
+                    <!-- Profile -->
+                    <div class="ad-profile">
+                        <img src="https://www.figma.com/api/mcp/asset/1310e5a3-3f89-4dca-854e-46ea9fa73dd4" alt="Profile" class="profile-image">
+                        <p class="profile-name">ON japan</p>
+                    </div>
+
+                    <!-- Ad Content -->
+                    <div class="ad-content">
+                        <!-- Image -->
+                        <div class="ad-image-container">
+                            <img src="https://www.figma.com/api/mcp/asset/da7acc4e-cf7e-449d-8919-2004c062aa55" alt="Ad Image" class="ad-main-image">
+
+                            <!-- Sound Button -->
+                            <div class="sound-button">
+                                <img src="https://www.figma.com/api/mcp/asset/138fe7e4-4be4-48ba-a75d-67ba81d53764" alt="Sound Icon" class="sound-icon-rect">
+                                <img src="https://www.figma.com/api/mcp/asset/6128b04c-8437-492b-b75a-97fff718684a" alt="Sound Wave" class="sound-icon-wave">
+                            </div>
+                        </div>
+
+                        <!-- CTA Button -->
+                        <div class="cta-button">
+                            <span>Learn more</span>
+                            <img src="https://www.figma.com/api/mcp/asset/0e3e53a2-3bee-4b93-92cf-a663b91198bf" alt="Arrow" class="cta-arrow">
+                        </div>
+
+                        <!-- Card Info -->
+                        <div class="ad-card-info">
+                            <div class="ad-card-text">
+                                <p class="ad-title">Effortless comfort? Luxurious looks?</p>
+                                <p class="ad-description">Introducing the Nike 24.7 Collection, tailored for all-day comfort.</p>
+                            </div>
+                            <div class="ad-label">
+                                <img src="https://www.figma.com/api/mcp/asset/1dfbd2b7-560c-4e0f-a19a-5879e6f5f016" alt="AD Badge" class="ad-badge">
+                                <span>AD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image PF 16:9 -->
+            <div class="content-item">
+                <img src="https://www.figma.com/api/mcp/asset/d581f948-53f7-47c2-b9c2-d52c00abd964" alt="Image PF 16:9">
+            </div>
+
+            <!-- Mixed 1:1 + Title -->
+            <div class="content-item">
+                <img src="https://www.figma.com/api/mcp/asset/00c4f1f6-8f48-4c68-a3b2-4739e75e6a40" alt="Mixed 1:1 + Title">
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-navigation">
+            <img src="https://www.figma.com/api/mcp/asset/cfb7ff6a-44e1-4645-96d6-ebad8665dcc9" alt="Bottom Navigation">
+        </div>
+
+        <!-- Full Screen AD (hidden by default) -->
+        <div class="fullscreen-ad" id="fullscreenAd">
+            <div class="fullscreen-ad-content">
+                <!-- Close Button -->
+                <div class="close-button" id="closeButton">
+                    <div class="close-icon-wrapper">
+                        <img src="https://www.figma.com/api/mcp/asset/1f7043da-f0ab-427a-8210-5e826f0b709d" alt="Close" class="close-icon-path">
+                        <img src="https://www.figma.com/api/mcp/asset/cf93c2dd-8273-414e-b02b-ca993c001d24" alt="Close" class="close-icon-path">
+                    </div>
+                </div>
+
+                <!-- Top Gradient -->
+                <div class="fullscreen-top-gradient"></div>
+
+                <!-- AD Image -->
+                <img src="https://www.figma.com/api/mcp/asset/791c2dc2-725d-4268-9b16-5f377872d912" alt="Full AD" class="fullscreen-ad-image">
+
+                <!-- Profile Info -->
+                <div class="fullscreen-profile">
+                    <div class="fullscreen-profile-image-wrapper">
+                        <img src="chanel-logo.png.png" alt="Chanel Logo" class="chanel-logo-img">
+                    </div>
+                    <p class="fullscreen-profile-name">Chanel Beauty</p>
+                </div>
+
+                <!-- AD Label -->
+                <div class="fullscreen-ad-label">
+                    <img src="https://www.figma.com/api/mcp/asset/e3338cdb-27b7-4870-ae04-cc9e28823830" alt="AD Badge" class="ad-badge">
+                    <span>AD</span>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="fullscreen-cta-button">
+                    <span>Learn more</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
