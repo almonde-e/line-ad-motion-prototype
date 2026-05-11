@@ -99,10 +99,18 @@ const motionDescriptions = {
 // Show fullscreen AD
 function showFullscreenAd() {
     const fullscreenAd = document.getElementById('fullscreenAd');
+    const video = document.getElementById('fullscreenVideo');
+
     if (fullscreenAd) {
         // Add motion class
         fullscreenAd.classList.add(`motion-${currentMotion}`);
         fullscreenAd.classList.add('show');
+
+        // Play video
+        if (video) {
+            video.play().catch(err => console.log('Video autoplay prevented:', err));
+        }
+
         console.log(`Fullscreen AD shown with motion-${currentMotion}`);
     }
 }
@@ -159,8 +167,17 @@ window.setMotion = setMotion;
 // Hide fullscreen AD and keep gradient shown (go to step 2)
 function hideFullscreenAd() {
     const fullscreenAd = document.getElementById('fullscreenAd');
+    const video = document.getElementById('fullscreenVideo');
+
     if (fullscreenAd) {
         fullscreenAd.classList.remove('show');
+
+        // Pause and reset video
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+
         console.log('Fullscreen AD hidden');
 
         // Keep gradient shown (step 2 state)

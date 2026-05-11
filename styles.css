@@ -760,7 +760,8 @@ body {
     z-index: -1;
 }
 
-.fullscreen-ad-image {
+/* Fullscreen AD Video */
+.fullscreen-ad-video {
     position: absolute;
     top: 96px;
     left: 0;
@@ -771,7 +772,7 @@ body {
     transition: opacity 0.3s ease-in-out 0.2s;
 }
 
-.fullscreen-ad.show .fullscreen-ad-image {
+.fullscreen-ad.show .fullscreen-ad-video {
     opacity: 1;
 }
 
